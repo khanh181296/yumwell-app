@@ -2,16 +2,25 @@
 /** Dishes that have a photo on the Yumwell website */
 export const DISH_PHOTOS = new Set<string>([
   'bo-luc-lac',
+  'bun-cha',
+  'bun-thit-nuong',
   'ca-kho-to',
+  'canh-bi-do',
+  'canh-chua-ca',
   'cha-gio',
   'chao-ga',
   'com-suon',
+  'dau-hu-chien-sa',
   'dau-sot-ca-chua',
   'ga-kho-gung',
   'ga-xao-sa-ot',
   'goi-cuon',
   'pho-bo',
   'rau-muong-xao-toi',
+  'thit-kho-trung',
+  'thit-rang-chay-canh',
+  'trung-chien-thit-bam',
+  'xoi-dau-xanh',
 ])
 
 export const dishPhotoUrl = (id: string) =>
