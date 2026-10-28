@@ -28,5 +28,11 @@ export const textVariants = tv({
 export type TextProps = RNTextProps & VariantProps<typeof textVariants> & { className?: string }
 
 export function Text({ variant, tone, className, ...props }: TextProps) {
-  return <RNText className={cn(textVariants({ variant, tone }), className)} {...props} />
+  return (
+    <RNText
+      maxFontSizeMultiplier={1.2}
+      className={cn(textVariants({ variant, tone }), className)}
+      {...props}
+    />
+  )
 }

@@ -186,7 +186,7 @@ export default function CookScreen() {
               {index + 1}
             </Text>
           </View>
-          <Text className="text-center font-nunito-semibold text-2xl leading-9">
+          <Text className="text-center font-nunito-semibold text-2xl leading-10">
             {text(step.text)}
           </Text>
         </Animated.View>

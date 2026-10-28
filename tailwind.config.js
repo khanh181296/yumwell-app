@@ -35,8 +35,15 @@ module.exports = {
         xl: '26px',
         '2xl': '32px',
       },
-      // Big sizes default to a 1:1 line height, which clips Nunito and Vietnamese accents
+      // Tight line heights clip Nunito and stacked Vietnamese accents on Android
       fontSize: {
+        xs: ['12px', { lineHeight: '17px' }],
+        sm: ['14px', { lineHeight: '20px' }],
+        base: ['16px', { lineHeight: '23px' }],
+        lg: ['18px', { lineHeight: '26px' }],
+        xl: ['20px', { lineHeight: '28px' }],
+        '2xl': ['24px', { lineHeight: '34px' }],
+        '3xl': ['30px', { lineHeight: '42px' }],
         '4xl': ['36px', { lineHeight: '46px' }],
         '5xl': ['48px', { lineHeight: '62px' }],
         '6xl': ['60px', { lineHeight: '78px' }],

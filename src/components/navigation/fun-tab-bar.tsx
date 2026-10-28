@@ -145,7 +145,7 @@ function TabButton({
       accessibilityLabel={label}
       testID={testID}
       onPress={onPress}
-      className="flex-1 items-center justify-center gap-0.5 px-0.5 py-1.5"
+      className="flex-1 items-center justify-center gap-0.5 px-2 py-1.5"
     >
       <Animated.Text style={[{ fontSize: 22, opacity: focused ? 1 : 0.55 }, icon]}>
         {emoji}
@@ -154,10 +154,11 @@ function TabButton({
         variant="caption"
         numberOfLines={1}
         adjustsFontSizeToFit
-        minimumFontScale={0.8}
+        minimumFontScale={0.7}
+        maxFontSizeMultiplier={1.1}
         className={
           focused
-            ? 'font-nunito-black text-[11px] text-primary'
+            ? 'font-nunito-bold text-[11px] text-primary'
             : 'text-[11px] text-muted-foreground'
         }
       >
