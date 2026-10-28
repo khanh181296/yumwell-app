@@ -1,3 +1,5 @@
+# Builds the Android app on GitHub's runner (no EAS build credits) after CI passes.
+# Production makes an .aab, staging an .apk. Optionally uploads the .aab to Google Play.
 name: Build Android
 
 on:
@@ -8,15 +10,43 @@ on:
         type: choice
         options: [production, staging]
         default: production
+      track:
+        description: Upload to Google Play (production only, needs PLAY_SERVICE_ACCOUNT_JSON)
+        type: choice
+        options: [none, internal, alpha, beta, production]
+        default: none
+  workflow_call:
+    inputs:
+      profile:
+        type: string
+        default: production
+      track:
+        type: string
+        default: none
+    secrets:
+      EXPO_TOKEN:
+        required: true
+      PLAY_SERVICE_ACCOUNT_JSON:
+        required: false
 
 jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
   build:
+    needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       APP_ENV: ${{ inputs.profile }}
+      ARTIFACT: build/app-${{ inputs.profile }}.${{ inputs.profile == 'production' && 'aab' || 'apk' }}
     steps:
+      - name: Require EXPO_TOKEN
+        if: env.EXPO_TOKEN == ''
+        run: |
+          echo "::error::Add the EXPO_TOKEN secret (expo.dev > Access tokens) in Settings > Secrets and variables > Actions"
+          exit 1
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
@@ -29,9 +59,24 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
       - run: pnpm install --frozen-lockfile
-      - run: npx -y eas-cli@latest build --local --platform android --profile ${{ inputs.profile }} --non-interactive --output build/app-${{ inputs.profile }}.${{ inputs.profile == 'production' && 'aab' || 'apk' }}
+      - run: npx -y eas-cli@latest build --local --platform android --profile ${{ inputs.profile }} --non-interactive --output ${{ env.ARTIFACT }}
       - uses: actions/upload-artifact@v4
         with:
           name: android-${{ inputs.profile }}-${{ github.run_number }}
-          path: build/
+          path: ${{ env.ARTIFACT }}
           retention-days: 30
+      - name: Read package name
+        id: app
+        env:
+          ANDROID_PACKAGE: ${{ vars.ANDROID_PACKAGE }}
+        run: echo "package=${ANDROID_PACKAGE:-$(node -p "require('./brand.json').package")}" >> "$GITHUB_OUTPUT"
+      - name: Upload to Google Play
+        if: inputs.profile == 'production' && inputs.track != 'none'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: ${{ steps.app.outputs.package }}
+          releaseFiles: ${{ env.ARTIFACT }}
+          track: ${{ inputs.track }}
+          # Draft until Play has reviewed the app once; then switch to completed
+          status: draft

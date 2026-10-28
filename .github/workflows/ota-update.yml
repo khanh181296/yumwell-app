@@ -1,0 +1,49 @@
+# Ships JS and asset changes over the air (EAS Update) to builds already on phones.
+# Only works when the native runtime is unchanged (same app version).
+name: OTA update
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Update channel
+        type: choice
+        options: [staging, production]
+        default: staging
+      message:
+        description: What changed
+        type: string
+        required: true
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  update:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      APP_ENV: ${{ inputs.channel }}
+    steps:
+      - name: Require EXPO_TOKEN
+        if: env.EXPO_TOKEN == ''
+        run: |
+          echo "::error::Add the EXPO_TOKEN secret first"
+          exit 1
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Publish update
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          EAS_ENV: ${{ inputs.channel == 'production' && 'production' || 'preview' }}
+          MESSAGE: ${{ inputs.message }}
+        run: >
+          npx -y eas-cli@latest update --platform android --non-interactive
+          --channel "$CHANNEL" --environment "$EAS_ENV" --message "$MESSAGE"
