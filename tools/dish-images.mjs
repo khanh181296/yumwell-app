@@ -27,7 +27,17 @@ if (existsSync(SOURCE)) {
       .slice(-2)
       .map(Number)
     const side = String(Math.min(...size))
-    execFileSync('sips', ['-s', 'format', 'png', '-c', side, side, join(SOURCE, file), '--out', square])
+    execFileSync('sips', [
+      '-s',
+      'format',
+      'png',
+      '-c',
+      side,
+      side,
+      join(SOURCE, file),
+      '--out',
+      square,
+    ])
     execFileSync('cwebp', [
       '-quiet',
       '-q',
