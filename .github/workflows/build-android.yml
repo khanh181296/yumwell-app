@@ -1,0 +1,37 @@
+name: Build Android
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: EAS build profile
+        type: choice
+        options: [production, staging]
+        default: production
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      APP_ENV: ${{ inputs.profile }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: pnpm install --frozen-lockfile
+      - run: npx -y eas-cli@latest build --local --platform android --profile ${{ inputs.profile }} --non-interactive --output build/app-${{ inputs.profile }}.${{ inputs.profile == 'production' && 'aab' || 'apk' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-${{ inputs.profile }}-${{ github.run_number }}
+          path: build/
+          retention-days: 30
