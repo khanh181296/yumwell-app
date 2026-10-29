@@ -692,7 +692,7 @@ export const chinese = [
   recipe({
     id: 'dry-fried-green-beans',
     cuisine: 'chinese',
-    emoji: '🫛',
+    emoji: '🥒',
     name: {
       en: 'Sichuan Dry-Fried Green Beans',
       vi: 'Đậu que xào khô kiểu Tứ Xuyên',

@@ -526,7 +526,7 @@ export const japanese = [
   recipe({
     id: 'shogayaki',
     cuisine: 'japanese',
-    emoji: '🫚',
+    emoji: '🥓',
     name: {
       en: 'Ginger Pork (Shogayaki)',
       vi: 'Thịt heo xào gừng kiểu Nhật (Shogayaki)',
