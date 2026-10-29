@@ -251,7 +251,8 @@
     "terms": "Điều khoản sử dụng",
     "deleteData": "Xoá toàn bộ dữ liệu của tôi",
     "deleteDataConfirm": "Xoá toàn bộ dữ liệu?",
-    "deleteDataMessage": "Món yêu thích, lịch sử, thực đơn, danh sách, thông tin calo và cài đặt trên máy này sẽ bị xoá và không khôi phục được."
+    "deleteDataMessage": "Món yêu thích, lịch sử, thực đơn, danh sách, thông tin calo và cài đặt trên máy này sẽ bị xoá và không khôi phục được.",
+    "about": "Giới thiệu"
   },
   "reminders": {
     "lunchTitle": "Trưa nay ăn gì? 🍜",
@@ -504,5 +505,9 @@
   "share": {
     "copied": "Đã sao chép. Dán vào tin nhắn hoặc email để gửi nhé.",
     "failed": "Chưa chia sẻ được. Vui lòng thử lại."
+  },
+  "about": {
+    "version": "Phiên bản {{version}}",
+    "madeBy": "Được làm với 💛 bởi Wellbits Studio"
   }
 }

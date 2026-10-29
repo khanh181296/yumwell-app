@@ -251,7 +251,8 @@
     "terms": "Terms of use",
     "deleteData": "Delete all my data",
     "deleteDataConfirm": "Delete all your data?",
-    "deleteDataMessage": "This erases your favorites, history, menu, lists, calorie profile and settings from this phone. It cannot be undone."
+    "deleteDataMessage": "This erases your favorites, history, menu, lists, calorie profile and settings from this phone. It cannot be undone.",
+    "about": "About"
   },
   "reminders": {
     "lunchTitle": "What's for lunch? 🍜",
@@ -504,5 +505,9 @@
   "share": {
     "copied": "Copied. Paste it into a message or an email.",
     "failed": "Could not share. Please try again."
+  },
+  "about": {
+    "version": "Version {{version}}",
+    "madeBy": "Made with 💛 by Wellbits Studio"
   }
 }

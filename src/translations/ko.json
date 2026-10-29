@@ -244,7 +244,8 @@
     "terms": "이용약관",
     "deleteData": "내 데이터 모두 삭제",
     "deleteDataConfirm": "모든 데이터를 삭제할까요?",
-    "deleteDataMessage": "이 휴대폰에 저장된 즐겨찾기, 기록, 식단, 목록, 칼로리 정보, 설정이 삭제되며 되돌릴 수 없어요."
+    "deleteDataMessage": "이 휴대폰에 저장된 즐겨찾기, 기록, 식단, 목록, 칼로리 정보, 설정이 삭제되며 되돌릴 수 없어요.",
+    "about": "앱 정보"
   },
   "reminders": {
     "lunchTitle": "점심 뭐 먹지? 🍜",
@@ -497,5 +498,9 @@
   "share": {
     "copied": "복사했어요. 메시지나 이메일에 붙여 넣으세요.",
     "failed": "공유하지 못했어요. 다시 시도해 주세요."
+  },
+  "about": {
+    "version": "버전 {{version}}",
+    "madeBy": "Wellbits Studio가 💛을 담아 만들었어요"
   }
 }

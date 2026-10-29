@@ -244,7 +244,8 @@
     "terms": "利用規約",
     "deleteData": "すべてのデータを削除",
     "deleteDataConfirm": "すべてのデータを削除しますか？",
-    "deleteDataMessage": "この端末に保存されたお気に入り、履歴、献立、リスト、カロリー情報、設定が削除されます。元に戻せません。"
+    "deleteDataMessage": "この端末に保存されたお気に入り、履歴、献立、リスト、カロリー情報、設定が削除されます。元に戻せません。",
+    "about": "このアプリについて"
   },
   "reminders": {
     "lunchTitle": "お昼、何にする？🍜",
@@ -497,5 +498,9 @@
   "share": {
     "copied": "コピーしました。メッセージやメールに貼り付けてください。",
     "failed": "共有できませんでした。もう一度お試しください。"
+  },
+  "about": {
+    "version": "バージョン {{version}}",
+    "madeBy": "Wellbits Studio が 💛 をこめて制作"
   }
 }

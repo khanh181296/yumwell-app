@@ -1,16 +1,17 @@
 import * as Application from 'expo-application'
 import { router } from 'expo-router'
-import { FileText, Info, Lock, Mail, Scale, Server, Trash2 } from 'lucide-react-native'
+import { Info, Mail, Trash2 } from 'lucide-react-native'
 import { useTranslation } from 'react-i18next'
 
 import { dialog } from '@/components/feedback'
 import { Card, Divider, ListItem } from '@/components/ui'
-import { Env, isProduction } from '@/lib/env'
 import { deleteAllData } from '@/lib/reset'
 
+/** Feedback, the About page (version, legal, licenses) and deleting all data */
 export function AboutSection() {
   const { t } = useTranslation()
-  const version = `${Application.nativeApplicationVersion ?? '-'} (${Application.nativeBuildVersion ?? '-'})`
+  const version = Application.nativeApplicationVersion
+  const build = Application.nativeBuildVersion
 
   const confirmDelete = async () => {
     const confirmed = await dialog.confirm({
@@ -33,21 +34,10 @@ export function AboutSection() {
       </Card>
       <Card>
         <ListItem
-          icon={Lock}
-          title={t('settings.privacyPolicy')}
-          onPress={() => router.push('/legal/privacy')}
-        />
-        <Divider className="ml-12" />
-        <ListItem
-          icon={Scale}
-          title={t('settings.terms')}
-          onPress={() => router.push('/legal/terms')}
-        />
-        <Divider className="ml-12" />
-        <ListItem
-          icon={FileText}
-          title={t('settings.licenses')}
-          onPress={() => router.push('/licenses')}
+          icon={Info}
+          title={t('settings.about')}
+          value={version ? `${version}${build ? ` (${build})` : ''}` : undefined}
+          onPress={() => router.push('/about')}
         />
         <Divider className="ml-12" />
         <ListItem
@@ -56,15 +46,6 @@ export function AboutSection() {
           destructive
           onPress={confirmDelete}
         />
-      </Card>
-      <Card>
-        <ListItem icon={Info} title={t('settings.version')} value={version} />
-        {!isProduction && (
-          <>
-            <Divider className="ml-12" />
-            <ListItem icon={Server} title={t('settings.environment')} value={Env.APP_ENV} />
-          </>
-        )}
       </Card>
     </>
   )

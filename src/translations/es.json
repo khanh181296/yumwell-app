@@ -251,7 +251,8 @@
     "terms": "Condiciones de uso",
     "deleteData": "Borrar todos mis datos",
     "deleteDataConfirm": "¿Borrar todos tus datos?",
-    "deleteDataMessage": "Se borrarán de este teléfono tus favoritos, historial, menú, listas, perfil de calorías y ajustes. No se puede deshacer."
+    "deleteDataMessage": "Se borrarán de este teléfono tus favoritos, historial, menú, listas, perfil de calorías y ajustes. No se puede deshacer.",
+    "about": "Acerca de"
   },
   "reminders": {
     "lunchTitle": "¿Qué comemos hoy? 🍜",
@@ -504,5 +505,9 @@
   "share": {
     "copied": "Copiado. Pégalo en un mensaje o un correo.",
     "failed": "No se pudo compartir. Inténtalo de nuevo."
+  },
+  "about": {
+    "version": "Versión {{version}}",
+    "madeBy": "Hecho con 💛 por Wellbits Studio"
   }
 }
