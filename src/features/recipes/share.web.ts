@@ -1,5 +1,7 @@
-import { Share, type View } from 'react-native'
+import type { View } from 'react-native'
+
+import { shareText } from '@/lib/share'
 
 export async function shareRecipe(_card: React.RefObject<View | null>, message: string) {
-  await Share.share({ message })
+  return shareText(message)
 }

@@ -500,5 +500,9 @@
     "privacy": "Tu nota se abre en tu app de correo. Solo la usamos para mejorar Yumwell.",
     "noEmail": "El buzón aún no está configurado.",
     "noMailApp": "No hay app de correo. Escríbenos a {{email}}"
+  },
+  "share": {
+    "copied": "Copiado. Pégalo en un mensaje o un correo.",
+    "failed": "No se pudo compartir. Inténtalo de nuevo."
   }
 }

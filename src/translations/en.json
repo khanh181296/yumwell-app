@@ -500,5 +500,9 @@
     "privacy": "Your note opens in your email app. We only use it to improve Yumwell.",
     "noEmail": "The feedback box is not set up yet.",
     "noMailApp": "No email app found. Write to us at {{email}}"
+  },
+  "share": {
+    "copied": "Copied. Paste it into a message or an email.",
+    "failed": "Could not share. Please try again."
   }
 }

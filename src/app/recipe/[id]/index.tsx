@@ -104,7 +104,12 @@ export default function RecipeScreen() {
 
   const share = () => {
     analytics.track({ name: 'recipe_shared', recipe: recipe.id })
-    void shareRecipe(shareCardRef, t('recipe.shareMessage', { name: text(recipe.name) }))
+    void shareRecipe(shareCardRef, t('recipe.shareMessage', { name: text(recipe.name) })).then(
+      (result) => {
+        if (result === 'copied') toast.success(t('share.copied'))
+        else if (result === 'failed') toast.error(t('share.failed'))
+      },
+    )
   }
 
   const removeCustom = async () => {

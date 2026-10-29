@@ -500,5 +500,9 @@
     "privacy": "Lời nhắn sẽ mở trong ứng dụng email của bạn. Tụi mình chỉ dùng để làm app tốt hơn.",
     "noEmail": "Hòm thư góp ý chưa được thiết lập.",
     "noMailApp": "Không tìm thấy ứng dụng email. Gửi cho tụi mình qua {{email}}"
+  },
+  "share": {
+    "copied": "Đã sao chép. Dán vào tin nhắn hoặc email để gửi nhé.",
+    "failed": "Chưa chia sẻ được. Vui lòng thử lại."
   }
 }
