@@ -150,7 +150,8 @@
     "readAloud": "Leer en voz alta",
     "stopReading": "Detener",
     "timerDoneStep": "¡Terminó el temporizador del paso {{step}}!",
-    "timerOnStep": "Paso {{step}} · {{time}}"
+    "timerOnStep": "Paso {{step}} · {{time}}",
+    "noVoice": "Tu teléfono aún no tiene voz para este idioma. Añádela en Ajustes › Accesibilidad › Texto a voz."
   },
   "fridge": {
     "title": "¿Qué hay en mi nevera?",

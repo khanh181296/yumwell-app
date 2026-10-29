@@ -1,6 +1,5 @@
 import { useKeepAwake } from 'expo-keep-awake'
 import { router, useLocalSearchParams } from 'expo-router'
-import * as Speech from 'expo-speech'
 import {
   ChevronLeft,
   ChevronRight,
@@ -26,7 +25,7 @@ import { maybeShowInterstitial, prepareInterstitial } from '@/lib/ads'
 import { analytics } from '@/lib/analytics'
 import { maybeAskForReview } from '@/lib/review'
 import { playEffect } from '@/lib/sound'
-import { bestVoice } from '@/lib/speech'
+import { speak, stopSpeaking } from '@/lib/speech'
 import { entering } from '@/lib/utils'
 
 const SPEECH_LOCALE = {
@@ -58,10 +57,14 @@ export default function CookScreen() {
   const { language } = useRecipeText()
 
   // Stop reading when the step changes or the screen closes (onStopped resets the state)
-  useEffect(() => {
-    void Speech.stop()
-  }, [index])
-  useEffect(() => () => void Speech.stop(), [])
+  useEffect(() => stopSpeaking, [])
+
+  // Moving to another step stops reading the one on screen
+  const goTo = (next: number) => {
+    stopSpeaking()
+    setSpeaking(false)
+    setIndex(next)
+  }
   // Load the after-cooking ad now, so it is ready (or skipped) when the dish is done
   useEffect(() => void prepareInterstitial(), [])
 
@@ -104,26 +107,21 @@ export default function CookScreen() {
 
   const readAloud = () => {
     if (speaking) {
-      void Speech.stop()
+      stopSpeaking()
       setSpeaking(false)
       return
     }
     // Speak in the language the step is actually written in
     const spoken = step.text[language] ? language : 'en'
     setSpeaking(true)
-    const locale = SPEECH_LOCALE[spoken]
-    void bestVoice(locale).then((voice) =>
-      Speech.speak(text(step.text), {
-        language: locale,
-        voice,
-        rate: 0.95,
-        onDone: () => setSpeaking(false),
-        onStopped: () => setSpeaking(false),
-      }),
-    )
+    void speak(text(step.text), SPEECH_LOCALE[spoken], {
+      onEnd: () => setSpeaking(false),
+      onMissingVoice: () => toast.info(t('cook.noVoice')),
+    })
   }
 
   const finish = () => {
+    stopSpeaking()
     const before = badgesNow()
     useKitchenStore.getState().markCooked(recipe.id)
     const fresh = badgesNow().filter(
@@ -232,7 +230,7 @@ export default function CookScreen() {
             <Pressable
               key={other}
               accessibilityRole="button"
-              onPress={() => setIndex(other)}
+              onPress={() => goTo(other)}
               className="flex-row items-center gap-2 self-center rounded-full bg-secondary px-4 py-2 active:opacity-70"
               testID={`running-timer-${other}`}
             >
@@ -255,14 +253,14 @@ export default function CookScreen() {
           icon={ChevronLeft}
           label={t('cook.previous')}
           disabled={index === 0}
-          onPress={() => setIndex(index - 1)}
+          onPress={() => goTo(index - 1)}
         />
         <Button
           size="lg"
           className="flex-1"
           icon={last ? undefined : ChevronRight}
           label={last ? `🎉 ${t('cook.finish')}` : t('cook.next')}
-          onPress={() => (last ? finish() : setIndex(index + 1))}
+          onPress={() => (last ? finish() : goTo(index + 1))}
           testID="cook-next"
         />
       </View>

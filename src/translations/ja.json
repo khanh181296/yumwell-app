@@ -146,7 +146,8 @@
     "readAloud": "読み上げ",
     "stopReading": "停止",
     "timerDoneStep": "ステップ{{step}}のタイマーが終わりました！",
-    "timerOnStep": "ステップ{{step}} · {{time}}"
+    "timerOnStep": "ステップ{{step}} · {{time}}",
+    "noVoice": "この言語の音声がまだありません。設定 › ユーザー補助 › テキスト読み上げで追加してください。"
   },
   "fridge": {
     "title": "冷蔵庫に何がある？",

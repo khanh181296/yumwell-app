@@ -146,7 +146,8 @@
     "readAloud": "소리내어 읽기",
     "stopReading": "멈추기",
     "timerDoneStep": "{{step}}단계 타이머가 끝났어요!",
-    "timerOnStep": "{{step}}단계 · {{time}}"
+    "timerOnStep": "{{step}}단계 · {{time}}",
+    "noVoice": "휴대폰에 이 언어의 음성이 아직 없어요. 설정 › 접근성 › 텍스트 음성 변환에서 추가하세요."
   },
   "fridge": {
     "title": "냉장고에 뭐가 있지?",

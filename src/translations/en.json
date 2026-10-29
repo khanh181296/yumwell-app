@@ -150,7 +150,8 @@
     "readAloud": "Read aloud",
     "stopReading": "Stop",
     "timerDoneStep": "Step {{step}} timer is done!",
-    "timerOnStep": "Step {{step}} · {{time}}"
+    "timerOnStep": "Step {{step}} · {{time}}",
+    "noVoice": "Your phone has no voice for this language yet. Add one in Settings › Accessibility › Text-to-speech."
   },
   "fridge": {
     "title": "What's in my fridge?",

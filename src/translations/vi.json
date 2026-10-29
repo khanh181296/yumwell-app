@@ -150,7 +150,8 @@
     "readAloud": "Đọc to",
     "stopReading": "Dừng",
     "timerDoneStep": "Hết giờ ở bước {{step}}!",
-    "timerOnStep": "Bước {{step}} · {{time}}"
+    "timerOnStep": "Bước {{step}} · {{time}}",
+    "noVoice": "Điện thoại chưa có giọng đọc cho ngôn ngữ này. Hãy thêm trong Cài đặt › Hỗ trợ tiếp cận › Chuyển văn bản thành giọng nói."
   },
   "fridge": {
     "title": "Tủ lạnh có gì?",

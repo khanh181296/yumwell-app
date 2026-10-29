@@ -146,7 +146,8 @@
     "readAloud": "朗读",
     "stopReading": "停止",
     "timerDoneStep": "第 {{step}} 步计时结束！",
-    "timerOnStep": "第 {{step}} 步 · {{time}}"
+    "timerOnStep": "第 {{step}} 步 · {{time}}",
+    "noVoice": "手机还没有这种语言的语音。请在 设置 › 无障碍 › 文字转语音 中添加。"
   },
   "fridge": {
     "title": "冰箱里有什么？",
