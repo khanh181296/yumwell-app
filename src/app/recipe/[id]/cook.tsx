@@ -11,15 +11,15 @@ import {
   VolumeX,
   X,
 } from 'lucide-react-native'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Alert, Pressable, ScrollView, View } from 'react-native'
+import { Alert, BackHandler, Pressable, ScrollView, View } from 'react-native'
 import Animated, { FadeIn, SlideInRight, ZoomIn } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { toast } from '@/components/feedback'
 import { Button, Icon, Text } from '@/components/ui'
-import { formatClock, useCountdown } from '@/features/cook'
+import { formatClock, runningSteps, timerLeft, useStepTimers } from '@/features/cook'
 import { computeBadges, currentStreak, useKitchenStore } from '@/features/kitchen'
 import { EmojiText, getRecipe, useRecipeText } from '@/features/recipes'
 import { maybeShowInterstitial, prepareInterstitial } from '@/lib/ads'
@@ -65,19 +65,42 @@ export default function CookScreen() {
   // Load the after-cooking ad now, so it is ready (or skipped) when the dish is done
   useEffect(() => void prepareInterstitial(), [])
 
-  if (!recipe) return null
-  const steps = recipe.steps
-  const step = steps[index]!
-  const last = index === steps.length - 1
+  // Timers live for the whole session, so moving to the next step never loses one
+  const timers = useStepTimers({
+    onDone: (step) => {
+      playEffect('timer')
+      toast.success(`⏰ ${t('cook.timerDoneStep', { step: step + 1 })}`)
+    },
+    alert: (step) => ({
+      title: `⏰ ${t('cook.timerDone')}`,
+      body: recipe
+        ? `${text(recipe.name)} · ${t('cook.step', { current: step + 1, total: recipe.steps.length })}`
+        : t('cook.timerDone'),
+    }),
+  })
 
   // A native alert: the in-app dialog host cannot present above this full-screen modal on iOS
-  const exit = () => {
+  const exit = useCallback(() => {
     if (done) return router.back()
     Alert.alert(t('cook.exit'), t('cook.exitMessage'), [
       { text: t('common.cancel'), style: 'cancel' },
       { text: t('common.close'), style: 'destructive', onPress: () => router.back() },
     ])
-  }
+  }, [done, t])
+
+  // Android's back button asks before leaving, like the close button
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      exit()
+      return true
+    })
+    return () => subscription.remove()
+  }, [exit])
+
+  if (!recipe) return null
+  const steps = recipe.steps
+  const step = steps[index]!
+  const last = index === steps.length - 1
 
   const readAloud = () => {
     if (speaking) {
@@ -191,8 +214,37 @@ export default function CookScreen() {
           </Text>
         </Animated.View>
         {step.timerSeconds ? (
-          <StepTimer key={`timer-${index}`} seconds={step.timerSeconds} />
+          <StepTimer
+            left={
+              timers.timers[index]
+                ? timerLeft(timers.timers[index], timers.now)
+                : step.timerSeconds * 1000
+            }
+            running={timers.timers[index]?.endsAt != null}
+            onStart={() => timers.start(index, step.timerSeconds!)}
+            onPause={() => timers.pause(index)}
+            onReset={() => timers.reset(index)}
+          />
         ) : null}
+        {runningSteps(timers.timers)
+          .filter((other) => other !== index)
+          .map((other) => (
+            <Pressable
+              key={other}
+              accessibilityRole="button"
+              onPress={() => setIndex(other)}
+              className="flex-row items-center gap-2 self-center rounded-full bg-secondary px-4 py-2 active:opacity-70"
+              testID={`running-timer-${other}`}
+            >
+              <Text>⏰</Text>
+              <Text variant="label" className="text-secondary-foreground">
+                {t('cook.timerOnStep', {
+                  step: other + 1,
+                  time: formatClock(Math.ceil(timerLeft(timers.timers[other]!, timers.now) / 1000)),
+                })}
+              </Text>
+            </Pressable>
+          ))}
       </ScrollView>
 
       <View className="flex-row gap-3 px-5 pb-4">
@@ -218,12 +270,20 @@ export default function CookScreen() {
   )
 }
 
-function StepTimer({ seconds }: { seconds: number }) {
+function StepTimer({
+  left,
+  running,
+  onStart,
+  onPause,
+  onReset,
+}: {
+  left: number
+  running: boolean
+  onStart: () => void
+  onPause: () => void
+  onReset: () => void
+}) {
   const { t } = useTranslation()
-  const { remaining, running, start, pause, reset } = useCountdown(seconds, () => {
-    playEffect('timer')
-    toast.success(`⏰ ${t('cook.timerDone')}`)
-  })
 
   return (
     <Animated.View
@@ -235,15 +295,16 @@ function StepTimer({ seconds }: { seconds: number }) {
         accessibilityLiveRegion="polite"
         style={{ fontVariant: ['tabular-nums'] }}
       >
-        {formatClock(remaining)}
+        {formatClock(Math.ceil(left / 1000))}
       </Text>
       <View className="flex-row gap-3">
         <Button
           icon={running ? Pause : Play}
           label={running ? t('cook.pauseTimer') : t('cook.startTimer')}
-          onPress={running ? pause : start}
+          onPress={running ? onPause : onStart}
+          testID="step-timer"
         />
-        <Button variant="outline" icon={RotateCcw} label={t('cook.resetTimer')} onPress={reset} />
+        <Button variant="outline" icon={RotateCcw} label={t('cook.resetTimer')} onPress={onReset} />
       </View>
     </Animated.View>
   )

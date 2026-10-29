@@ -144,7 +144,9 @@
     "exit": "料理モードを終了しますか？",
     "exitMessage": "このレシピの進み具合は保存されません。",
     "readAloud": "読み上げ",
-    "stopReading": "停止"
+    "stopReading": "停止",
+    "timerDoneStep": "ステップ{{step}}のタイマーが終わりました！",
+    "timerOnStep": "ステップ{{step}} · {{time}}"
   },
   "fridge": {
     "title": "冷蔵庫に何がある？",

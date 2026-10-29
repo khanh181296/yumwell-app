@@ -1,4 +1,4 @@
-import { formatClock } from './use-countdown'
+import { formatClock } from './format'
 
 describe('formatClock', () => {
   it.each([

@@ -148,7 +148,9 @@
     "exit": "Exit cooking mode?",
     "exitMessage": "Your progress on this recipe will not be saved.",
     "readAloud": "Read aloud",
-    "stopReading": "Stop"
+    "stopReading": "Stop",
+    "timerDoneStep": "Step {{step}} timer is done!",
+    "timerOnStep": "Step {{step}} · {{time}}"
   },
   "fridge": {
     "title": "What's in my fridge?",

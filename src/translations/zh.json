@@ -144,7 +144,9 @@
     "exit": "退出烹饪模式？",
     "exitMessage": "这道菜的进度不会被保存。",
     "readAloud": "朗读",
-    "stopReading": "停止"
+    "stopReading": "停止",
+    "timerDoneStep": "第 {{step}} 步计时结束！",
+    "timerOnStep": "第 {{step}} 步 · {{time}}"
   },
   "fridge": {
     "title": "冰箱里有什么？",

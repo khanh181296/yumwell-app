@@ -148,7 +148,9 @@
     "exit": "¿Salir del modo cocina?",
     "exitMessage": "No se guardará tu progreso en esta receta.",
     "readAloud": "Leer en voz alta",
-    "stopReading": "Detener"
+    "stopReading": "Detener",
+    "timerDoneStep": "¡Terminó el temporizador del paso {{step}}!",
+    "timerOnStep": "Paso {{step}} · {{time}}"
   },
   "fridge": {
     "title": "¿Qué hay en mi nevera?",

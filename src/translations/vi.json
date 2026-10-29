@@ -148,7 +148,9 @@
     "exit": "Thoát chế độ nấu?",
     "exitMessage": "Tiến độ nấu món này sẽ không được lưu.",
     "readAloud": "Đọc to",
-    "stopReading": "Dừng"
+    "stopReading": "Dừng",
+    "timerDoneStep": "Hết giờ ở bước {{step}}!",
+    "timerOnStep": "Bước {{step}} · {{time}}"
   },
   "fridge": {
     "title": "Tủ lạnh có gì?",
