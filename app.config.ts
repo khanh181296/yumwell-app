@@ -84,7 +84,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       { organization: buildTimeEnv.SENTRY_ORG, project: buildTimeEnv.SENTRY_PROJECT },
     ],
     'expo-secure-store',
-    ['expo-notifications', { color: '#FF7849' }],
+    [
+      'expo-notifications',
+      {
+        color: '#FF7849',
+        // A white silhouette for the status bar (a full-colour icon shows as a blank square)
+        icon: './assets/images/android-icon-monochrome.png',
+      },
+    ],
     [
       'react-native-google-mobile-ads',
       {
