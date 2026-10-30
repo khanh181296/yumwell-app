@@ -12,5 +12,7 @@ module.exports = {
     : {
         '@react-native-firebase/app': disabled,
         '@react-native-firebase/analytics': disabled,
+        '@react-native-firebase/crashlytics': disabled,
+        '@react-native-firebase/messaging': disabled,
       },
 }
