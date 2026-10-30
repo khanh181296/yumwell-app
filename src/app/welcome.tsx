@@ -61,92 +61,94 @@ export default function WelcomeScreen() {
       </View>
 
       <ScrollView contentContainerClassName="gap-5 px-6 pb-6 pt-4">
-        <Animated.View key={current} entering={entering(FadeInRight)} className="gap-5">
-          <View className="items-center gap-2">
-            <Float>
-              <Text className="text-7xl">{STEP_EMOJI[current]}</Text>
-            </Float>
-            <Text variant="h1" className="text-center">
-              {t(`welcome.${current}Title`)}
-            </Text>
-            <Text tone="muted" className="text-center">
-              {t(`welcome.${current}Hint`)}
-            </Text>
-          </View>
-
-          {current === 'language' && (
-            <View className="gap-2">
-              {LANGUAGES.map((item) => (
-                <Chip
-                  key={item.code}
-                  className="justify-center"
-                  label={item.label}
-                  selected={item.code === language}
-                  onPress={() => void changeLanguage(item.code)}
-                />
-              ))}
+        <Animated.View key={current} entering={entering(FadeInRight)}>
+          <View className="gap-5">
+            <View className="items-center gap-2">
+              <Float>
+                <Text className="text-7xl">{STEP_EMOJI[current]}</Text>
+              </Float>
+              <Text variant="h1" className="text-center">
+                {t(`welcome.${current}Title`)}
+              </Text>
+              <Text tone="muted" className="text-center">
+                {t(`welcome.${current}Hint`)}
+              </Text>
             </View>
-          )}
 
-          {current === 'cuisines' && (
-            <View className="flex-row flex-wrap justify-center gap-2">
-              <Chip
-                emoji="🌏"
-                label={t('cuisines.all')}
-                selected={!cuisines.length}
-                onPress={() => kitchen.setCuisines([])}
-              />
-              {CUISINES.map((cuisine) => (
-                <Chip
-                  key={cuisine}
-                  emoji={CUISINE_STYLE[cuisine].flag}
-                  label={t(`cuisines.${cuisine}`)}
-                  selected={cuisines.includes(cuisine)}
-                  onPress={() => toggleCuisine(cuisine)}
-                />
-              ))}
-            </View>
-          )}
-
-          {current === 'diet' && (
-            <View className="gap-4">
-              <View className="flex-row flex-wrap justify-center gap-2">
-                {DIET_TAGS.map((tag) => (
+            {current === 'language' && (
+              <View className="gap-2">
+                {LANGUAGES.map((item) => (
                   <Chip
-                    key={tag}
-                    label={t(`diet.tags.${tag}`)}
-                    selected={exclude.includes(tag)}
-                    onPress={() => kitchen.toggleExclude(tag)}
+                    key={item.code}
+                    className="justify-center"
+                    label={item.label}
+                    selected={item.code === language}
+                    onPress={() => void changeLanguage(item.code)}
                   />
                 ))}
               </View>
-              <Card className="gap-1">
-                <View className="flex-row items-center gap-3 px-4 py-3">
-                  <Text className="flex-1">🥬 {t('today.vegetarian')}</Text>
-                  <Switch
-                    value={vegetarian}
-                    onValueChange={kitchen.setVegetarian}
-                    accessibilityLabel={t('today.vegetarian')}
+            )}
+
+            {current === 'cuisines' && (
+              <View className="flex-row flex-wrap justify-center gap-2">
+                <Chip
+                  emoji="🌏"
+                  label={t('cuisines.all')}
+                  selected={!cuisines.length}
+                  onPress={() => kitchen.setCuisines([])}
+                />
+                {CUISINES.map((cuisine) => (
+                  <Chip
+                    key={cuisine}
+                    emoji={CUISINE_STYLE[cuisine].flag}
+                    label={t(`cuisines.${cuisine}`)}
+                    selected={cuisines.includes(cuisine)}
+                    onPress={() => toggleCuisine(cuisine)}
                   />
+                ))}
+              </View>
+            )}
+
+            {current === 'diet' && (
+              <View className="gap-4">
+                <View className="flex-row flex-wrap justify-center gap-2">
+                  {DIET_TAGS.map((tag) => (
+                    <Chip
+                      key={tag}
+                      label={t(`diet.tags.${tag}`)}
+                      selected={exclude.includes(tag)}
+                      onPress={() => kitchen.toggleExclude(tag)}
+                    />
+                  ))}
                 </View>
-                {Platform.OS !== 'web' && (
+                <Card className="gap-1">
                   <View className="flex-row items-center gap-3 px-4 py-3">
-                    <View className="flex-1">
-                      <Text>🔔 {t('settings.reminders')}</Text>
-                      <Text variant="caption" tone="muted">
-                        {t('welcome.remindersHint')}
-                      </Text>
-                    </View>
+                    <Text className="flex-1">🥬 {t('today.vegetarian')}</Text>
                     <Switch
-                      value={reminders}
-                      onValueChange={setReminders}
-                      accessibilityLabel={t('settings.reminders')}
+                      value={vegetarian}
+                      onValueChange={kitchen.setVegetarian}
+                      accessibilityLabel={t('today.vegetarian')}
                     />
                   </View>
-                )}
-              </Card>
-            </View>
-          )}
+                  {Platform.OS !== 'web' && (
+                    <View className="flex-row items-center gap-3 px-4 py-3">
+                      <View className="flex-1">
+                        <Text>🔔 {t('settings.reminders')}</Text>
+                        <Text variant="caption" tone="muted">
+                          {t('welcome.remindersHint')}
+                        </Text>
+                      </View>
+                      <Switch
+                        value={reminders}
+                        onValueChange={setReminders}
+                        accessibilityLabel={t('settings.reminders')}
+                      />
+                    </View>
+                  )}
+                </Card>
+              </View>
+            )}
+          </View>
         </Animated.View>
       </ScrollView>
 

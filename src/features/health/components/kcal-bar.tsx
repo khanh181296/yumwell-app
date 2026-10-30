@@ -37,7 +37,9 @@ export function KcalBar({
   const style = useAnimatedStyle(() => ({ width: `${width.value * 100}%` }))
   return (
     <View className={cn('h-2.5 overflow-hidden rounded-full bg-muted', className)}>
-      <Animated.View className={cn('h-full rounded-full', FILL[level])} style={style} />
+      <Animated.View style={[{ height: '100%' }, style]}>
+        <View className={cn('flex-1 rounded-full', FILL[level])} />
+      </Animated.View>
     </View>
   )
 }

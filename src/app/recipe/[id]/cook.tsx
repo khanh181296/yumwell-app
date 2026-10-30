@@ -197,19 +197,17 @@ export default function CookScreen() {
       </View>
 
       <ScrollView contentContainerClassName="grow justify-center gap-8 px-6 py-8">
-        <Animated.View
-          key={index}
-          entering={entering(SlideInRight.duration(250))}
-          className="gap-6"
-        >
-          <View className="size-16 items-center justify-center self-center rounded-full bg-primary">
-            <Text variant="h1" className="text-primary-foreground">
-              {index + 1}
+        <Animated.View key={index} entering={entering(SlideInRight.duration(250))}>
+          <View className="gap-6">
+            <View className="size-16 items-center justify-center self-center rounded-full bg-primary">
+              <Text variant="h1" className="text-primary-foreground">
+                {index + 1}
+              </Text>
+            </View>
+            <Text className="text-center font-nunito-semibold text-2xl leading-10">
+              {text(step.text)}
             </Text>
           </View>
-          <Text className="text-center font-nunito-semibold text-2xl leading-10">
-            {text(step.text)}
-          </Text>
         </Animated.View>
         {step.timerSeconds ? (
           <StepTimer
@@ -284,25 +282,29 @@ function StepTimer({
   const { t } = useTranslation()
 
   return (
-    <Animated.View
-      entering={entering(FadeIn)}
-      className="items-center gap-4 self-center rounded-2xl bg-secondary px-8 py-6"
-    >
-      <Text
-        className="font-nunito-black text-6xl text-secondary-foreground"
-        accessibilityLiveRegion="polite"
-        style={{ fontVariant: ['tabular-nums'] }}
-      >
-        {formatClock(Math.ceil(left / 1000))}
-      </Text>
-      <View className="flex-row gap-3">
-        <Button
-          icon={running ? Pause : Play}
-          label={running ? t('cook.pauseTimer') : t('cook.startTimer')}
-          onPress={running ? onPause : onStart}
-          testID="step-timer"
-        />
-        <Button variant="outline" icon={RotateCcw} label={t('cook.resetTimer')} onPress={onReset} />
+    <Animated.View entering={entering(FadeIn)}>
+      <View className="items-center gap-4 self-center rounded-2xl bg-secondary px-8 py-6">
+        <Text
+          className="font-nunito-black text-6xl text-secondary-foreground"
+          accessibilityLiveRegion="polite"
+          style={{ fontVariant: ['tabular-nums'] }}
+        >
+          {formatClock(Math.ceil(left / 1000))}
+        </Text>
+        <View className="flex-row gap-3">
+          <Button
+            icon={running ? Pause : Play}
+            label={running ? t('cook.pauseTimer') : t('cook.startTimer')}
+            onPress={running ? onPause : onStart}
+            testID="step-timer"
+          />
+          <Button
+            variant="outline"
+            icon={RotateCcw}
+            label={t('cook.resetTimer')}
+            onPress={onReset}
+          />
+        </View>
       </View>
     </Animated.View>
   )
