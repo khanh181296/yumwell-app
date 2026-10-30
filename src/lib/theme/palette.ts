@@ -17,6 +17,11 @@ export const COLOR_TOKENS = [
   'input',
   'ring',
   'overlay',
+  'wood',
+  'tomato',
+  'basil',
+  'butter',
+  'enamel',
 ] as const
 
 export type ColorToken = (typeof COLOR_TOKENS)[number]
@@ -43,6 +48,11 @@ export const palette: Record<ColorSchemeName, Record<ColorToken, string>> = {
     input: '240 220 205',
     ring: '255 120 73',
     overlay: '64 44 32',
+    wood: '196 140 92',
+    tomato: '232 76 56',
+    basil: '82 160 72',
+    butter: '250 214 120',
+    enamel: '255 253 248',
   },
   dark: {
     background: '30 23 20',
@@ -63,6 +73,11 @@ export const palette: Record<ColorSchemeName, Record<ColorToken, string>> = {
     input: '84 65 55',
     ring: '255 145 100',
     overlay: '0 0 0',
+    wood: '120 82 52',
+    tomato: '255 118 96',
+    basil: '130 200 110',
+    butter: '250 214 120',
+    enamel: '44 36 30',
   },
 }
 

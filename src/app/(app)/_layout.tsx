@@ -1,16 +1,8 @@
 import { Redirect, Tabs } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 
-import { FunTabBar } from '@/components/navigation/fun-tab-bar'
+import { KitchenTabBar } from '@/components/navigation/kitchen-tab-bar'
 import { useKitchenStore } from '@/features/kitchen'
-
-const TAB_EMOJI: Record<string, string> = {
-  index: '🎡',
-  plan: '📅',
-  explore: '🧭',
-  saved: '💖',
-  settings: '⚙️',
-}
 
 export default function AppLayout() {
   const { t } = useTranslation()
@@ -19,10 +11,7 @@ export default function AppLayout() {
   if (!onboarded) return <Redirect href="/welcome" />
 
   return (
-    <Tabs
-      tabBar={(props) => <FunTabBar {...props} emoji={TAB_EMOJI} />}
-      screenOptions={{ headerShown: false }}
-    >
+    <Tabs tabBar={(props) => <KitchenTabBar {...props} />} screenOptions={{ headerShown: false }}>
       <Tabs.Screen
         name="index"
         options={{ title: t('tabs.today'), tabBarButtonTestID: 'tab-today' }}

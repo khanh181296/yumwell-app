@@ -199,7 +199,7 @@ export function TodayView() {
     setSpinning(false)
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
     stopEffect('spin')
-    playEffect('win')
+    playEffect('sizzle')
     setResult(wheel[index] ?? null)
   }
 
