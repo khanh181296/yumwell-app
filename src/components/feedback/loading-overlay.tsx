@@ -1,4 +1,4 @@
-import { View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import Animated, { FadeIn } from 'react-native-reanimated'
 import { create } from 'zustand'
 
@@ -26,12 +26,11 @@ export function LoadingOverlay() {
   if (!visible) return null
 
   return (
-    <Animated.View
-      entering={FadeIn}
-      className="absolute inset-0 items-center justify-center bg-overlay/30"
-    >
-      <View className="rounded-xl bg-card p-5">
-        <Spinner size="large" />
+    <Animated.View entering={FadeIn} style={StyleSheet.absoluteFill}>
+      <View className="flex-1 items-center justify-center bg-overlay/30">
+        <View className="rounded-xl bg-card p-5">
+          <Spinner size="large" />
+        </View>
       </View>
     </Animated.View>
   )

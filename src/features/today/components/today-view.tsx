@@ -447,43 +447,53 @@ function ResultCard({ recipe, meal, onHide }: { recipe: Recipe; meal: Meal; onHi
   const isFavorite = useKitchenStore((state) => state.favorites.includes(recipe.id))
 
   return (
-    <Animated.View entering={entering(ZoomIn.springify().damping(14))} className="mx-5">
-      <View className="gap-4 rounded-2xl border-2 border-primary bg-card p-5">
-        <View className="flex-row items-center gap-4">
-          <EmojiTile emoji={recipe.emoji} cuisine={recipe.cuisine} size={84} recipeId={recipe.id} />
-          <View className="flex-1 gap-1">
-            <Text variant="caption" tone="primary">
-              {CUISINE_STYLE[recipe.cuisine].flag} {t(`cuisines.${recipe.cuisine}`)}
-            </Text>
-            <Text variant="h2">{text(recipe.name)}</Text>
-            <RecipeMeta recipe={recipe} />
-            <CalorieFit recipe={recipe} meal={meal} />
+    <Animated.View entering={entering(ZoomIn.springify().damping(14))}>
+      <View className="mx-5">
+        <View className="gap-4 rounded-2xl border-2 border-primary bg-card p-5">
+          <View className="flex-row items-center gap-4">
+            <EmojiTile
+              emoji={recipe.emoji}
+              cuisine={recipe.cuisine}
+              size={84}
+              recipeId={recipe.id}
+            />
+            <View className="flex-1 gap-1">
+              <Text variant="caption" tone="primary">
+                {CUISINE_STYLE[recipe.cuisine].flag} {t(`cuisines.${recipe.cuisine}`)}
+              </Text>
+              <Text variant="h2">{text(recipe.name)}</Text>
+              <RecipeMeta recipe={recipe} />
+              <CalorieFit recipe={recipe} meal={meal} />
+            </View>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t(isFavorite ? 'recipe.favoriteRemoved' : 'recipe.favoriteAdded')}
+              hitSlop={10}
+              onPress={() => {
+                void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
+                useKitchenStore.getState().toggleFavorite(recipe.id)
+              }}
+            >
+              <Icon as={Heart} size={26} color={isFavorite ? 'destructive' : 'muted-foreground'} />
+            </Pressable>
           </View>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t(isFavorite ? 'recipe.favoriteRemoved' : 'recipe.favoriteAdded')}
-            hitSlop={10}
+          <Text tone="muted">{text(recipe.description)}</Text>
+          <Button
+            label={t('today.seeRecipe')}
+            onPress={() => router.push(`/recipe/${recipe.id}`)}
+          />
+          <Button
+            variant="ghost"
+            label={`👎 ${t('today.notForMe')}`}
+            testID="dislike-result"
             onPress={() => {
-              void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
-              useKitchenStore.getState().toggleFavorite(recipe.id)
+              void Haptics.selectionAsync()
+              useKitchenStore.getState().toggleDisliked(recipe.id)
+              toast.info(t('recipe.dislikeAdded'))
+              onHide()
             }}
-          >
-            <Icon as={Heart} size={26} color={isFavorite ? 'destructive' : 'muted-foreground'} />
-          </Pressable>
+          />
         </View>
-        <Text tone="muted">{text(recipe.description)}</Text>
-        <Button label={t('today.seeRecipe')} onPress={() => router.push(`/recipe/${recipe.id}`)} />
-        <Button
-          variant="ghost"
-          label={`👎 ${t('today.notForMe')}`}
-          testID="dislike-result"
-          onPress={() => {
-            void Haptics.selectionAsync()
-            useKitchenStore.getState().toggleDisliked(recipe.id)
-            toast.info(t('recipe.dislikeAdded'))
-            onHide()
-          }}
-        />
       </View>
     </Animated.View>
   )
